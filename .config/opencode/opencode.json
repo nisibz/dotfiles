@@ -13,6 +13,19 @@
         "{env:INSPECTION_DB_DSN}"
       ],
       "enabled": false
+    },
+    "inspection-db-log": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@bytebase/dbhub@latest",
+        "--transport",
+        "stdio",
+        "--dsn",
+        "{env:INSPECTION_DB_LOG_DSN}"
+      ],
+      "enabled": false
     }
   },
   "permission": {
@@ -30,5 +43,16 @@
       "~/Library/Application Support/rtk/*": "allow"
     }
   },
-  "plugin": ["opencode-glm-quota", "github:nisibz/opencode-plugin-zhipu-retry"]
+  "plugin": [
+    "@dietrichgebert/ponytail",
+    "github:nisibz/opencode-plugin-zhipu-retry",
+    [
+      "github:nisibz/opencode-plugin-deferred-exec",
+      {
+        "window": { "start": 13, "end": 17 },
+        "timezone": "Asia/Bangkok",
+        "marker": "@@defer"
+      }
+    ]
+  ]
 }
