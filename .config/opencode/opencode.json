@@ -1,6 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "lsp": true,
+  "formatter": true,
+  "enabled_providers": ["opencode", "zai-coding-plan"],
   "mcp": {
     "playwright": {
       "type": "local",
