@@ -194,6 +194,15 @@
       "skillFolderHash": "6e7c53981bbde67da662dc86b9fc30ca733ff41c",
       "installedAt": "2026-08-13T10:01:38.904Z",
       "updatedAt": "2026-08-13T10:01:38.904Z"
+    },
+    "drizzle": {
+      "source": "lobehub/lobehub",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/lobehub/lobehub.git",
+      "skillPath": ".agents/skills/drizzle/SKILL.md",
+      "skillFolderHash": "7a1da7c006e62a62f97d52037684c373cad02929",
+      "installedAt": "2026-08-13T10:48:08.364Z",
+      "updatedAt": "2026-08-13T10:48:08.364Z"
     }
   },
   "dismissed": {
