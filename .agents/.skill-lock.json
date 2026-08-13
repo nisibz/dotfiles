@@ -57,6 +57,143 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-08-11T10:30:04.675Z",
       "updatedAt": "2026-08-11T10:30:04.675Z"
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "installedAt": "2026-08-13T06:49:48.840Z",
+      "updatedAt": "2026-08-13T06:49:48.840Z"
+    },
+    "vercel-optimize": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/vercel-optimize/SKILL.md",
+      "skillFolderHash": "0901aa3667db7a6e5cc40b213327290bf6556373",
+      "installedAt": "2026-08-13T06:49:48.841Z",
+      "updatedAt": "2026-08-13T06:49:48.841Z"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
+      "installedAt": "2026-08-13T06:49:48.841Z",
+      "updatedAt": "2026-08-13T06:49:48.841Z"
+    },
+    "vercel-react-view-transitions": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "skillFolderHash": "d5c0250898ec0dd3fe06cd46a396cd500ebf5bd5",
+      "installedAt": "2026-08-13T06:49:48.841Z",
+      "updatedAt": "2026-08-13T06:49:48.841Z"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+      "installedAt": "2026-08-13T06:49:48.841Z",
+      "updatedAt": "2026-08-13T06:49:48.841Z"
+    },
+    "shadcn": {
+      "source": "shadcn-ui/ui",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/shadcn-ui/ui.git",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "skillFolderHash": "0a31c3c2535a62b22bf23a1b10a142178a6b7dbf",
+      "installedAt": "2026-08-13T06:51:16.144Z",
+      "updatedAt": "2026-08-13T06:51:16.144Z"
+    },
+    "better-auth-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/better-auth/skills.git",
+      "skillPath": "better-auth/best-practices/SKILL.md",
+      "skillFolderHash": "2ab82b0b744f426903e321f4abcf0440c6e201ca",
+      "pluginName": "auth-skills",
+      "installedAt": "2026-08-13T09:50:51.236Z",
+      "updatedAt": "2026-08-13T09:50:51.236Z"
+    },
+    "create-auth": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/better-auth/skills.git",
+      "skillPath": "better-auth/create-auth/SKILL.md",
+      "skillFolderHash": "05ce3d9f5b7fcf20379dacc66afdfcd8f1c5cfbc",
+      "pluginName": "auth-skills",
+      "installedAt": "2026-08-13T09:50:51.240Z",
+      "updatedAt": "2026-08-13T09:50:51.240Z"
+    },
+    "better-auth-security-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/better-auth/skills.git",
+      "skillPath": "security/SKILL.md",
+      "skillFolderHash": "7cd035c1dd03aafc236ea43492d31ca3306b7ab6",
+      "installedAt": "2026-08-13T09:50:51.241Z",
+      "updatedAt": "2026-08-13T09:50:51.241Z"
+    },
+    "email-and-password-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/better-auth/skills.git",
+      "skillPath": "better-auth/emailAndPassword/SKILL.md",
+      "skillFolderHash": "9da895cd339e3eda0ba6d1b8d2b54e24799b1992",
+      "installedAt": "2026-08-13T09:50:51.243Z",
+      "updatedAt": "2026-08-13T09:50:51.243Z"
+    },
+    "organization-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/better-auth/skills.git",
+      "skillPath": "better-auth/organization/SKILL.md",
+      "skillFolderHash": "f003068406f2dda78bbbebbd7446576c2baa276c",
+      "installedAt": "2026-08-13T09:50:51.244Z",
+      "updatedAt": "2026-08-13T09:50:51.244Z"
+    },
+    "two-factor-authentication-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/better-auth/skills.git",
+      "skillPath": "better-auth/twoFactor/SKILL.md",
+      "skillFolderHash": "d6deb736c46a34eca259b65c646f988b60a1ff85",
+      "installedAt": "2026-08-13T09:50:51.245Z",
+      "updatedAt": "2026-08-13T09:50:51.245Z"
+    },
+    "playwright-best-practices": {
+      "source": "currents-dev/playwright-best-practices-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/currents-dev/playwright-best-practices-skill.git",
+      "skillPath": "playwright-best-practices/SKILL.md",
+      "skillFolderHash": "b4620eb2cfc6b58173cda800b7c7578190dfd632",
+      "installedAt": "2026-08-13T09:51:41.516Z",
+      "updatedAt": "2026-08-13T09:51:41.516Z"
+    },
+    "email-best-practices": {
+      "source": "resend/resend-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/resend/resend-skills.git",
+      "skillPath": "skills/email-best-practices/SKILL.md",
+      "skillFolderHash": "81faa7841e9634778d43a5357c6798db1309aee5",
+      "installedAt": "2026-08-13T10:01:38.901Z",
+      "updatedAt": "2026-08-13T10:01:38.901Z"
+    },
+    "resend": {
+      "source": "resend/resend-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/resend/resend-skills.git",
+      "skillPath": "skills/resend/SKILL.md",
+      "skillFolderHash": "6e7c53981bbde67da662dc86b9fc30ca733ff41c",
+      "installedAt": "2026-08-13T10:01:38.904Z",
+      "updatedAt": "2026-08-13T10:01:38.904Z"
     }
   },
   "dismissed": {
