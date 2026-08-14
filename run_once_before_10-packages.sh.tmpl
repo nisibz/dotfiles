@@ -20,7 +20,42 @@ if command -v yay >/dev/null 2>&1; then
 fi
   {{ else if eq .chezmoi.osRelease.id "ubuntu" -}}
 sudo apt-get update
-sudo apt-get install -y git zsh neovim starship eza btop lazygit ripgrep fd-find git-delta
+# split: core (all releases) vs newer (absent on e.g. 24.04)
+sudo apt-get install -y git zsh neovim eza curl || true
+sudo apt-get install -y btop ripgrep fd-find git-delta || true
+MISSING=""
+for p in starship lazygit btop ripgrep fd-find git-delta; do
+  # command aliases: ripgrep->rg, fd-find->fdfind, git-delta->delta
+  case $p in ripgrep) c=rg ;; fd-find) c=fdfind ;; git-delta) c=delta ;; *) c=$p ;; esac
+  if ! command -v "$c" >/dev/null 2>&1 && ! dpkg -s "$p" >/dev/null 2>&1; then MISSING="$MISSING $p"; fi
+done
+for p in $MISSING; do
+  echo "==> $p not in apt — installing from upstream"
+  case $p in
+    starship)
+      curl -fsSL https://starship.rs/install.sh | sh -s -- -y ;;
+    lazygit)
+      ARCH=$(dpkg --print-architecture); ARCH=${ARCH/amd64/x86_64}
+      V=$(curl -fsSL https://api.github.com/repos/jesseduffield/lazygit/releases/latest | grep -oP '"tag_name":\s*"v\K[^"]+')
+      curl -fsSL "https://github.com/jesseduffield/lazygit/releases/download/v${V}/lazygit_${V}_Linux_${ARCH}.tar.gz" | tar -xz -C /tmp lazygit
+      sudo install -m755 /tmp/lazygit /usr/local/bin/lazygit ;;
+    btop)
+      ARCH=$(dpkg --print-architecture); ARCH=${ARCH/amd64/x86_64}
+      V=$(curl -fsSL https://api.github.com/repos/aristocratos/btop/releases/latest | grep -oP '"tag_name":\s*"v\K[^"]+')
+      curl -fsSL "https://github.com/aristocratos/btop/releases/download/v${V}/btop-x86_64-linux-musl.tbz" | tar -xj -C /tmp
+      sudo install -m755 /tmp/btop/bin/btop /usr/local/bin/btop ;;
+    ripgrep)
+      ARCH=$(dpkg --print-architecture)
+      V=$(curl -fsSL https://api.github.com/repos/BurntSushi/ripgrep/releases/latest | grep -oP '"tag_name":\s*\K[0-9.]+')
+      curl -fsSL "https://github.com/BurntSushi/ripgrep/releases/download/${V}/ripgrep-${V}-${ARCH}-unknown-linux-musl.tar.gz" | tar -xz -C /tmp
+      sudo install -m755 /tmp/ripgrep-${V}-${ARCH}-unknown-linux-musl/rg /usr/local/bin/rg ;;
+    git-delta)
+      ARCH=$(dpkg --print-architecture)
+      V=$(curl -fsSL https://api.github.com/repos/dandavison/delta/releases/latest | grep -oP '"tag_name":\s*"v?\K[0-9.]+')
+      curl -fsSL "https://github.com/dandavison/delta/releases/download/${V}/git-delta-${V}-${ARCH}-unknown-linux-gnu.tar.gz" | tar -xz -C /tmp
+      sudo install -m755 /tmp/git-delta-${V}-${ARCH}-unknown-linux-gnu/delta /usr/local/bin/delta ;;
+  esac
+done
 # nvm: not in apt — install if missing (PROFILE=/dev/null stops it editing .zshrc;
 # loading is already handled by the managed .zshrc)
 if [ ! -s "$HOME/.nvm/nvm.sh" ]; then
