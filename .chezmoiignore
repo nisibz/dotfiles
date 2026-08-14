@@ -8,4 +8,4 @@ Brewfile
 .hermes/
 
 # Kept in git for reference only — no longer used (replaced by herdr)
-dot_config/tmux/
+.config/tmux
