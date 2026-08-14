@@ -22,6 +22,16 @@ fi
 sudo apt-get update
 # split: core (all releases) vs newer (absent on e.g. 24.04)
 sudo apt-get install -y git zsh neovim eza curl || true
+# LazyVim needs nvim >= 0.11; older LTS (24.04: 0.9.5) must use upstream build
+NVIM_MIN=0.11
+nvim_ver=$(command -v nvim >/dev/null 2>&1 && nvim --version | head -1 | grep -oP 'NVIM v\K[0-9]+\.[0-9]+' || true)
+if [ -z "$nvim_ver" ] || [ "$(printf '%s\n' "$NVIM_MIN" "$nvim_ver" | sort -V | head -1)" != "$NVIM_MIN" ]; then
+  echo "==> apt nvim too old/missing ($nvim_ver < $NVIM_MIN) — installing upstream Neovim"
+  V=$(curl -fsSL https://api.github.com/repos/neovim/neovim/releases/latest | grep -oP '"tag_name":\s*"v\K[^"]+')
+  ARCH=$(dpkg --print-architecture); ARCH=${ARCH/amd64/x86_64}
+  curl -fsSL "https://github.com/neovim/neovim/releases/download/v${V}/nvim-linux-${ARCH}.tar.gz" | sudo tar -zxf - -C /opt
+  sudo ln -sf "/opt/nvim-linux-${ARCH}/bin/nvim" /usr/local/bin/nvim
+fi
 sudo apt-get install -y btop ripgrep fd-find git-delta || true
 MISSING=""
 for p in starship lazygit btop ripgrep fd-find git-delta; do
