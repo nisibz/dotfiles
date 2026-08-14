@@ -78,8 +78,6 @@ zinit wait'!' lucid for \
     OMZP::sudo \
     OMZP::copyfile \
     OMZP::copybuffer \
-    OMZP::tmux \
-    OMZP::tmuxinator \
     OMZP::dirhistory \
     OMZP::z \
     OMZP::docker \
