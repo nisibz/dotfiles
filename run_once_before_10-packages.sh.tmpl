@@ -1,0 +1,39 @@
+#!/bin/bash
+# run_once_before_10-packages.sh.tmpl
+# Cross-platform package install (mac / arch / ubuntu) — runs once per machine.
+set -euo pipefail
+
+echo "==> Installing packages on {{ .chezmoi.os }}"
+
+{{ if eq .chezmoi.os "darwin" -}}
+# Homebrew (install first if missing)
+if ! command -v brew >/dev/null 2>&1; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+brew bundle --file="{{ .chezmoi.sourceDir }}/Brewfile"
+{{ else if eq .chezmoi.os "linux" -}}
+  {{ if eq .chezmoi.osRelease.id "arch" -}}
+sudo pacman -Sy --needed --noconfirm git zsh neovim starship eza tmux btop lazygit ripgrep fd git-delta nvm
+if command -v yay >/dev/null 2>&1; then
+  yay -S --needed --noconfirm lazydocker
+fi
+  {{ else if eq .chezmoi.osRelease.id "ubuntu" -}}
+sudo apt-get update
+sudo apt-get install -y git zsh neovim starship eza tmux btop lazygit ripgrep fd-find git-delta
+# nvm: not in apt — install if missing (PROFILE=/dev/null stops it editing .zshrc;
+# loading is already handled by the managed .zshrc)
+if [ ! -s "$HOME/.nvm/nvm.sh" ]; then
+  PROFILE=/dev/null curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+fi
+  {{ else -}}
+echo "Unsupported Linux distro: {{ .chezmoi.osRelease.id }} — skipping package install"
+  {{ end -}}
+{{ end -}}
+
+# Make zsh the default shell if it isn't already
+if [ "${SHELL:-}" != "$(command -v zsh)" ] && command -v zsh >/dev/null 2>&1; then
+  sudo chsh -s "$(command -v zsh)" "$USER" || echo "WARN: run manually: sudo chsh -s \$(which zsh) $USER"
+fi
+
+echo "==> packages done"

@@ -101,6 +101,7 @@ zinit wait lucid atinit"zpcompinit; zpcdreplay" for \
 
 ##### ALIASES #####
 alias c='clear'
+alias cz='chezmoi'
 alias pn='pnpm'
 alias oc='opencode'
 alias ..='cd ..'
