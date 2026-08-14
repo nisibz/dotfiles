@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+.hermes/
 
 # opencode runtime (per-machine, not synced)
 dot_config/opencode/node_modules/
