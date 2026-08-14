@@ -1,0 +1,8 @@
+# Files kept in git for reference only — never deployed to $HOME
+README.md
+.env.example
+MYNT/
+silakka54/
+Brewfile
+.gitignore
+.hermes/

@@ -1,0 +1,11 @@
+# Local-only state — never commit
+.env
+.env.*
+!.env.example
+.hermes/
+
+# opencode runtime (per-machine, not synced)
+dot_config/opencode/node_modules/
+dot_config/opencode/package.json
+dot_config/opencode/package-lock.json
+dot_config/opencode/plugins/herdr-agent-state.js
