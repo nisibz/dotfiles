@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # One-time machine bootstrap, run by chezmoi before the dotfiles are applied.
+# Works on WSL Ubuntu and regular Ubuntu (desktop or server).
 # Installs system packages, mise, oh-my-zsh and the zsh plugins used by .zshrc.
 set -euo pipefail
 
@@ -16,7 +17,8 @@ log "System packages"
 if command -v apt-get >/dev/null 2>&1; then
   $SUDO apt-get update -y
   $SUDO apt-get install -y --no-install-recommends \
-    ca-certificates curl git unzip tar xz-utils build-essential zsh procps
+    ca-certificates curl git unzip tar xz-utils build-essential zsh procps \
+    wl-clipboard xclip
 elif command -v brew >/dev/null 2>&1; then
   brew install zsh git curl
 else
