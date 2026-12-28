@@ -1,0 +1,17 @@
+# Global tools for the WSL / Linux dev setup.
+# Install or update with: mise install   (or mise up)
+[tools]
+bun = "1.4.5"
+node = "26.15.1"
+uv = "0.14.0"
+neovim = "0.13.0"
+starship = "1.22.1"
+eza = "0.23.5"
+bat = "0.27.0"
+fzf = "0.76.0"
+zoxide = "0.11.0"
+ripgrep = "16.0.0"
+fd = "10.5.2"
+lazygit = "0.69.0"
+"github-cli" = "2.108.0"
+tree-sitter = "0.27.3"

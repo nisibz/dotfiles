@@ -1,0 +1,3 @@
+# Repo-only files, never deployed to $HOME
+README.md
+.gitignore
