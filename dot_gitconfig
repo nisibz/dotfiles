@@ -1,0 +1,18 @@
+[user]
+	email = bz.nantachai@gmail.com
+	name = Nantachai Sangadsri
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	ci = commit
+	cm = commit -m
+	ca = commit --amend --no-edit
+	lg = log --oneline --graph --decorate --all
+	last = log -1 HEAD --stat
+	unstage = reset HEAD --
+	df = diff
+	ds = diff --staged
+	pl = pull --rebase
+	pf = push --force-with-lease
